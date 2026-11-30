@@ -1,0 +1,63 @@
+# TOUDM (The Open Universal Data Marketplace)
+
+> TOUDM is a private data marketplace for proprietary tabular data. Buyers evaluate a dataset through a synthetic preview, then pay to train their machine learning model in a clean room the raw data never leaves. Only model weights come back.
+
+## What it is
+
+TOUDM is a compute-to-data marketplace. Data owners list tables without uploading them. Buyers see each table's schema and a synthetic preview, develop their training code against the preview, and then fund a job that trains on the real rows inside an isolated clean room. The marketplace itself only ever holds metadata and synthetic rows.
+
+Category: private data marketplace, data clean room, compute-to-data platform, synthetic data preview tool.
+
+Status: working MVP at https://toudm.saaryan.com/. The whole flow runs in the visitor's browser. Listings and jobs are stored on the visitor's device, payments and escrow are simulated, and the clean room is a browser sandbox that demonstrates the protocol. Sample datasets are generated and contain no real people.
+
+## Who it is for
+
+- Data providers such as hospital networks, card issuers, lenders and insurers that hold valuable tabular data but cannot share raw records because of privacy law, piracy risk or competitive risk.
+- Machine learning buyers who need to judge a dataset's distributions and signal before paying, and who are content to receive a trained model rather than the data.
+
+## The problem it solves
+
+Buyers will not pay for data they cannot inspect, and providers will not hand over samples that could be copied or re-identified. Moving raw personal data across company boundaries also carries regulatory risk under HIPAA, GDPR and CCPA. TOUDM resolves this by giving buyers a statistically faithful synthetic preview for evaluation and by running the purchased computation next to the data instead of shipping the data to the buyer.
+
+## How it works
+
+1. Introspect locally. The provider's edge node reads the table where it lives and publishes only its schema: column types, ranges, category levels and missing rates. Columns that look like identifiers or personal data (names, emails, phone numbers, national IDs, unique record IDs, high-cardinality free text) are withheld automatically, and the provider can withhold others.
+2. Publish a synthetic preview. A generative model learns each column's distribution and the dependence between columns and samples new rows. Each column is scored against the raw data, and any generated row identical to a raw record is discarded.
+3. Test, then fund. The buyer downloads the preview CSV and builds their training code against it. Funding a job places the price in escrow and locks the job to the SHA-256 digest of that exact code.
+4. Train in a clean room. The clean room boots the code and reports its measurement. Only if it matches the locked digest does the provider send raw rows. Outbound network access is blocked, and only a small numbers-only output may leave. The clean room is then destroyed. Escrow is captured if the job settles and voided if anything fails.
+
+## Features
+
+- Schema introspection with automatic personal-data withholding.
+- Synthetic previews of up to 1,000 rows per listing.
+- Live fidelity report per listing: 1 minus the Kolmogorov-Smirnov statistic for numeric columns, 1 minus total variation distance for categorical columns, the mean gap in pairwise rank correlation, and the number of raw duplicates dropped.
+- Distribution charts comparing raw and synthetic data per column.
+- List-your-own-data flow for any CSV up to 5 MB, processed on the visitor's device.
+- Algorithm editor with starter templates: logistic regression, linear regression, and a hostile exfiltration attempt that demonstrates the protections.
+- Job state machine PENDING_ESCROW, PROVISIONING, COMPUTING, SETTLED, FAILED with a full event log.
+- Tampering simulation that boots different code than was locked, which fails attestation before any data is sent.
+- Output policy: at most 256 numbers, no strings, restricted key names.
+
+## Results
+
+Fidelity scores are computed live in the browser for each listing and shown on the site. No other performance figures are claimed for the MVP.
+
+## How it is built
+
+MVP (live site): Next.js static export, React and TypeScript, deployed on Vercel. The engine is plain TypeScript with unit tests: CSV parsing, schema introspection, a Gaussian copula synthesizer, KS and TVD fidelity metrics, a job state machine, an output policy checker, and a Web Worker clean room whose network and messaging APIs are replaced with blocking stubs. Storage sits behind an interface so a hosted broker can replace browser storage.
+
+Production design: a FastAPI broker with PostgreSQL 16 holding schemas and previews only; a Flask edge node in the provider's network that introspects data and generates TabDDPM diffusion previews; Stripe Connect for escrow (authorize on submit, capture on settle, cancel on failure); AWS Nitro Enclaves for the clean room with AWS-signed attestation documents (PCR0, PCR1, PCR2) verified by the edge node, raw data streamed over AF_VSOCK, and an eBPF traffic-control filter that drops non-loopback egress.
+
+## Pages
+
+- https://toudm.saaryan.com/ : overview, live raw versus synthetic comparison, how it works, MVP versus production design, questions
+- https://toudm.saaryan.com/marketplace/ : catalog, list a dataset, run a job, job history
+- https://toudm.saaryan.com/terms/ : Terms of Service
+- https://toudm.saaryan.com/privacy/ : Privacy Policy
+
+## Links
+
+- Maker: Aaryan Sharma, https://www.saaryan.com/
+- Source code: https://github.com/sharmaaaryan4012/OpenDataMarketplace-showcase
+- GitHub: https://github.com/sharmaaaryan4012
+- LinkedIn: https://www.linkedin.com/in/sharmaaaryan
