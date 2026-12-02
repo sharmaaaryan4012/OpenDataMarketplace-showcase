@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LivePreview } from "@/components/live-preview";
-import { SITE_DESCRIPTION, SITE_URL } from "@/lib/site";
+import { OG_IMAGES, SITE_DESCRIPTION, SITE_URL, TWITTER_CARD } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: { absolute: "TOUDM | Private data marketplace with synthetic previews and clean-room compute" },
@@ -11,8 +11,10 @@ export const metadata: Metadata = {
     url: `${SITE_URL}/`,
     title: "TOUDM | Private data marketplace with synthetic previews and clean-room compute",
     description: SITE_DESCRIPTION,
+    images: OG_IMAGES,
   },
   twitter: {
+    ...TWITTER_CARD,
     title: "TOUDM | Private data marketplace with synthetic previews and clean-room compute",
     description: SITE_DESCRIPTION,
   },

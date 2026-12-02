@@ -8,6 +8,9 @@ export const REPO_URL = "https://github.com/sharmaaaryan4012/OpenDataMarketplace
 export const PORTFOLIO_URL = "https://www.saaryan.com/";
 export const CONTACT_EMAIL = "sharmaaaryan4012@gmail.com";
 export const OG_IMAGE = `${SITE_URL}/og.png`;
+// Page-level openGraph/twitter objects replace the layout's, so every page spreads these back in
+export const OG_IMAGES = [{ url: OG_IMAGE, width: 1200, height: 630, alt: `${SITE_NAME}: ${SITE_LONG_NAME}` }];
+export const TWITTER_CARD = { card: "summary_large_image" as const, images: [OG_IMAGE] };
 
 export const NAV = [
   { href: "/#how-it-works", label: "How it works" },
