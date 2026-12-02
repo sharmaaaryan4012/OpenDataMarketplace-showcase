@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
+import { CONTACT_EMAIL, OG_IMAGES, SITE_URL, TWITTER_CARD } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "How the TOUDM marketplace MVP handles data: files you open are processed in your browser and never uploaded, and the site uses no analytics or tracking cookies.",
   alternates: { canonical: `${SITE_URL}/privacy/` },
-  openGraph: { url: `${SITE_URL}/privacy/`, title: "Privacy Policy | TOUDM" },
+  openGraph: { url: `${SITE_URL}/privacy/`, title: "Privacy Policy | TOUDM", images: OG_IMAGES },
+  twitter: { ...TWITTER_CARD, title: "Privacy Policy | TOUDM" },
 };
 
 export default function PrivacyPage() {

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CONTACT_EMAIL, SITE_URL } from "@/lib/site";
+import { CONTACT_EMAIL, OG_IMAGES, SITE_URL, TWITTER_CARD } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
   description: "Terms for using the TOUDM marketplace MVP, a browser-based demonstration of private data listings, synthetic previews and clean-room compute.",
   alternates: { canonical: `${SITE_URL}/terms/` },
-  openGraph: { url: `${SITE_URL}/terms/`, title: "Terms of Service | TOUDM" },
+  openGraph: { url: `${SITE_URL}/terms/`, title: "Terms of Service | TOUDM", images: OG_IMAGES },
+  twitter: { ...TWITTER_CARD, title: "Terms of Service | TOUDM" },
 };
 
 export default function TermsPage() {

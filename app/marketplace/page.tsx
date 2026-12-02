@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Marketplace } from "@/components/market/marketplace";
-import { SITE_URL } from "@/lib/site";
+import { OG_IMAGES, SITE_URL, TWITTER_CARD } from "@/lib/site";
 
 const TITLE = "Marketplace: browse datasets, list your own, run clean-room jobs";
 const DESCRIPTION =
@@ -10,8 +10,8 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/marketplace/` },
-  openGraph: { url: `${SITE_URL}/marketplace/`, title: `${TITLE} | TOUDM`, description: DESCRIPTION },
-  twitter: { title: `${TITLE} | TOUDM`, description: DESCRIPTION },
+  openGraph: { url: `${SITE_URL}/marketplace/`, title: `${TITLE} | TOUDM`, description: DESCRIPTION, images: OG_IMAGES },
+  twitter: { ...TWITTER_CARD, title: `${TITLE} | TOUDM`, description: DESCRIPTION },
 };
 
 export default function MarketplacePage() {
