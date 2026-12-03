@@ -141,6 +141,12 @@
     color: var(--ink);
     font-size: 0.95rem;
   }
+  /* iOS zooms the page when a focused field is under 16px */
+  @media (max-width: 767px) {
+    .field {
+      font-size: 1rem;
+    }
+  }
   .panel {
     border: 1px solid var(--line);
     border-radius: var(--radius-md);

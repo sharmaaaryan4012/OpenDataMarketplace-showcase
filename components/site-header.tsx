@@ -18,7 +18,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/95">
       <div className="wrap flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2.5 font-semibold tracking-tight" aria-label={`${SITE_NAME} home`} onClick={() => setOpen(false)}>
+        <Link href="/" className="flex min-h-11 items-center gap-2.5 font-semibold tracking-tight" aria-label={`${SITE_NAME} home`} onClick={() => setOpen(false)}>
           <span className="text-accent">
             <LogoMark />
           </span>

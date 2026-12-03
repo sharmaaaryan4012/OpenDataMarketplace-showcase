@@ -30,7 +30,15 @@ export function CatalogView() {
             <li key={l.id}>
               <button
                 type="button"
-                onClick={() => select(active ? null : l.id)}
+                onClick={() => {
+                  select(active ? null : l.id);
+                  // on phones the detail opens below the list, out of view, so bring it up
+                  if (!active)
+                    requestAnimationFrame(() => {
+                      const el = document.getElementById("listing-detail");
+                      if (el && el.getBoundingClientRect().top > window.innerHeight - 120) el.scrollIntoView({ behavior: "smooth", block: "start" });
+                    });
+                }}
                 aria-expanded={active}
                 className={`grid w-full gap-2 px-4 py-4 text-left sm:grid-cols-[1fr_auto] sm:items-center sm:gap-6 ${active ? "bg-surface-2" : "hover:bg-surface-2"}`}
               >
@@ -88,7 +96,7 @@ function ListingDetail({ listing }: { listing: Listing }) {
   };
 
   return (
-    <section className="space-y-8 rounded border border-line p-4 sm:p-6" aria-labelledby="listing-title">
+    <section id="listing-detail" className="scroll-mt-20 space-y-8 rounded border border-line p-4 sm:p-6" aria-labelledby="listing-title">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="max-w-2xl">
           <p className="eyebrow">{listing.domain}</p>
