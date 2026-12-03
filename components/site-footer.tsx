@@ -7,7 +7,7 @@ export function SiteFooter() {
     <footer className="mt-24 border-t border-line">
       <div className="wrap grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div className="lg:col-span-2">
-          <Link href="/" className="inline-flex items-center gap-2.5 font-semibold" aria-label={`${SITE_NAME} home`}>
+          <Link href="/" className="inline-flex min-h-11 items-center gap-2.5 font-semibold" aria-label={`${SITE_NAME} home`}>
             <span className="text-accent">
               <LogoMark size={20} />
             </span>
